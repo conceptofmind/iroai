@@ -47,7 +47,9 @@ def cmax(L, h):
 def ramp(L, z, n, light, shadow, shift, tint, lo, hi):
     h = hue(z)
     rel = abs(z) / max(cmax(L, h), 1e-9)
-    lo, hi = min(lo, L / 2), max(hi, (L + 1) / 2)
+    step = (hi - lo) / (n - 1)
+    lo = lo if L - lo >= step else min(lo, L / 2)
+    hi = hi if hi - L >= step else max(hi, (L + 1) / 2)
     b = int(np.clip(round((L - lo) / (hi - lo) * (n - 1)), 1, n - 2))
     out = []
     for i in range(n):

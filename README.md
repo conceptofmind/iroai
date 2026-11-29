@@ -1,4 +1,4 @@
-Generate hue-shifted pixel-art color ramps from hex colors or a reference image. Based on color theory from Color and Light by James Gurney.
+Generate hue-shifted pixel-art color ramps from hex colors or a reference image.
 
 Installation:
 ```bash
@@ -8,8 +8,11 @@ uv pip install iroai
 Usage:
 ```bash
 uv run iroai 3a7bd5 e0533a [options]
+uv run iroai 3a7bd5 f2f2f2:0.78:1 [options]
 uv run iroai input.png [options]
 ```
+
+`COLOR:DARK:LIGHT` gives one color its own lightness range, e.g. `f2f2f2:0.78:1` for off-white highlights.
 
 Options (defaults shown):
 - `-n 9` shades per ramp (3–16)
@@ -20,4 +23,4 @@ Options (defaults shown):
 - `--range 0.2 0.96` lightness range (`1` = pure white top)
 - `--tint 0.03` warm/cool cast on grays
 - `-o palette` output path, e.g. `out/forest` or `out/` (folders are created); writes `.png`, `.gpl`, `.hex`, `.aseprite`
-- `--scale 16` swatch size in the PNG# iroai
+- `--scale 16` swatch size in the PNG
